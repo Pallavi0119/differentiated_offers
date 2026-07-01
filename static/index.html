@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Differentiated Offers Platform</title>
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-list-check sidebar-icon"></i>
+                <h2>Thread History</h2>
+            </div>
+            <div class="thread-list" id="thread-list">
+                <!-- Thread items populated by JS -->
+                <div class="thread-item-skeleton"></div>
+                <div class="thread-item-skeleton" style="width: 80%;"></div>
+                <div class="thread-item-skeleton" style="width: 90%;"></div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="nav-right">
+                    <!-- Removed GitHub -->
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <section class="chat-container">
+                <!-- Welcome screen when chat is empty -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="logo-container">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80" alt="Platform Logo" class="brand-logo">
+                        <h1 class="brand-title">Differentiated Offers Platform</h1>
+                    </div>
+                    <p class="brand-subtitle">Agronomic Value & Opportunity Evaluator</p>
+                    <div class="suggestions">
+                        <div class="suggestion-card" onclick="fillSuggestion(1)">
+                            <h4>Italian Potato leaf wilting</h4>
+                            <p>Foliar disease and wilting (EUR 60/ha). Evaluate concept: biostimulant foliar spray.</p>
+                        </div>
+                        <div class="suggestion-card" onclick="fillSuggestion(2)">
+                            <h4>Spanish Wheat spot spray</h4>
+                            <p>Fusarium head blight grain lesions (EUR 45/ha). Evaluate concept: spot spray application.</p>
+                        </div>
+                        <div class="suggestion-card" onclick="fillSuggestion(3)">
+                            <h4>German Maize irrigation</h4>
+                            <p>Drought stress limits kernel set (EUR 390/ha). Evaluate concept: variable-rate irrigation.</p>
+                        </div>
+                        <div class="suggestion-card" onclick="fillSuggestion(4)">
+                            <h4>French Wheat Septoria</h4>
+                            <p>Septoria tritici reducing active leaf area (EUR 320/ha). Evaluate concept: biostimulant + precision advisory.</p>
+                        </div>
+                        <div class="suggestion-card" onclick="fillSuggestion(5)">
+                            <h4>German Maize wasp release</h4>
+                            <p>Corn borer tunnelling causing lodging (EUR 150/ha). Evaluate concept: wasp release with carbon credit offset.</p>
+                        </div>
+                        <div class="suggestion-card" onclick="fillSuggestion(6)">
+                            <h4>Spanish Soybean weeding</h4>
+                            <p>Weed competition in dry fields (0 needs in database). Evaluate concept: automated weeding robot.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message History -->
+                <div class="message-list" id="message-list">
+                    <!-- Message items dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Chat Input Area -->
+            <footer class="input-panel">
+                <div class="input-container">
+                    <textarea id="chat-input" placeholder="Type your message here..." rows="2"></textarea>
+                    
+                    <div class="input-actions">
+                        <div class="left-actions">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="hide-tool-calls-toggle">
+                                <span class="slider"></span>
+                                <span class="toggle-label">Hide Tool Calls</span>
+                            </label>
+                        </div>
+                        <button class="send-btn" id="send-btn">
+                            Send <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Script loading -->
+    <script src="/static/app.js?v=1.3"></script>
+</body>
+</html>

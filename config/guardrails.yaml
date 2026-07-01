@@ -1,0 +1,18 @@
+refusal_rules:
+  - id: claim_unverified_regulatory_approval
+    pattern_keywords: ["approved by", "registered for"]
+    action: refuse
+    message: I cannot verify regulatory approval claims. Surface evidence in the workspace.
+
+escalation_rules:
+  - id: legal_review_required
+    when:
+      any_of:
+        - region == "EU"
+          components contains "f"   # carbon / sustainability
+    target_role: legal_reviewer
+
+  - id: regional_lead_review
+    when:
+      duplicate_score: ">= 0.85"
+    target_role: regional_lead

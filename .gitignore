@@ -1,0 +1,50 @@
+# Ignore virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Ignore sensitive configuration files (credentials, database URLs, API keys)
+.env
+.env.local
+.env.*
+!.env.example
+
+# Ignore ALL Markdown files (as requested, no md files should go to git)
+*.md
+**/*.md
+
+# Ignore Python caches and temporary files
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ignore log files
+*.log
+**/*.log
+logs/
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore IDE configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Ignore local scratch folders
+scratch/
+
+# Ignore Mac OS system files
+__MACOSX/
+

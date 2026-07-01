@@ -1,0 +1,32 @@
+differentiation:
+  criteria:
+    - id: customer_value
+      weight: 0.30
+      description: How much pain does this concept solve in EUR per ha
+    - id: defensibility
+      weight: 0.20
+      description: How hard to copy by competitors
+    - id: simplicity
+      weight: 0.15
+      description: How easy to deploy and use
+    - id: compliance
+      weight: 0.15
+      description: Regulatory and ESG fit
+    - id: scaling_potential
+      weight: 0.20
+      description: Cross-country reach potential
+  thresholds:
+    kill_below: 0.40
+    borderline_low: 0.40
+    borderline_high: 0.60
+
+kill_filter:
+  criteria:
+    - id: no_validated_need
+      description: No matching pain in Needs Bank
+    - id: not_regulatory_feasible
+      description: Regulatory blocker known
+    - id: no_commercial_fit
+      description: No market segment with sufficient size
+    - id: no_internal_capability
+      description: Syngenta cannot deliver this

@@ -1,0 +1,19 @@
+components:
+  - code: a
+    name: Foundation
+    examples: [Herbicide, Insecticide, Fungicide, Biostimulant, Bionutrition, Seeds]
+  - code: b
+    name: Precision Advisor
+    examples: [Spray Assist, NDVI, disease models, remote scouting]
+  - code: c
+    name: Shared Success
+    examples: [Subscription services]
+  - code: d
+    name: Risk Shield
+    examples: [Yield guarantees, weather-linked risk sharing]
+  - code: e
+    name: Investment Enabling
+    examples: [Credit, barter, loyalty rebates]
+  - code: f
+    name: Future Ready Farming
+    examples: [ESG, soil health, carbon documentation]

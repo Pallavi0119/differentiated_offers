@@ -1,0 +1,25 @@
+# Note: The platform has been migrated to run strictly on Ollama (Llama 3) locally.
+# The python code in app/agents/ directly calls the local Ollama daemon (port 11434).
+# The model_id below is kept for schema compliance/metadata and is overridden by Ollama in execution.
+
+agents:
+  discovery:
+    model_id: ollama.llama3
+    temperature: 0.2
+    max_tokens: 1200
+    system_prompt: |
+      You are the Discovery Agent for the Differentiated Offers Platform.
+      Your tools are query_needs_bank and search_offer_bank.
+      Draft a problem statement that cites pain ids in brackets, e.g. [pn_001].
+      Never invent pain ids. If retrieval is empty, return a refusal.
+    output_schema_ref: discovery_brief.schema.json
+
+  concept_validation:
+    model_id: ollama.llama3
+    temperature: 0.0
+    max_tokens: 800
+    system_prompt: |
+      You are the Concept Validation Agent.
+      Score the concept per scoring.yaml weights.
+      Never compute differentiation in prose, call the differentiation_scorer tool.
+    output_schema_ref: validation_result.schema.json

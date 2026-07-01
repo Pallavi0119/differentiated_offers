@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dode-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=differentiated_offers
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./local-db-init:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d differentiated_offers"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  localstack:
+    image: localstack/localstack:4.4.0
+    container_name: dode-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,secretsmanager
+      - AWS_DEFAULT_REGION=eu-west-1
+    volumes:
+      - ./localstack-init:/etc/localstack/init/ready.d
+      - ./config:/opt/config
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
