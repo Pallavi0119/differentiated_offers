@@ -10,9 +10,12 @@ ENV/
 .env.*
 !.env.example
 
-# Ignore ALL Markdown files (as requested, no md files should go to git)
+# Ignore ALL Markdown files except README.md (as requested, no other md files should go to git)
 *.md
 **/*.md
+!/README.md
+
+
 
 # Ignore Python caches and temporary files
 **/__pycache__/
